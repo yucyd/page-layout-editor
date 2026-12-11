@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "页面布局编辑器",
+  "version": "0.1.0",
+  "description": "选择网页模块，自由拖动、缩放、排序，并在本机保存你的布局。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "编辑页面布局（Alt+Shift+L）" },
+  "commands": {
+    "toggle-editor": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "开启或退出布局编辑"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*", "file:///*"],
+    "js": ["core.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "page-layout-editor",
+  "private": true,
+  "license": "0BSD",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "check": "node --check content.js && node --check background.js && node --check core.js"
+  },
+  "description": "Dependency-free browser extension for user-customized page layouts",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>页面布局编辑器 · 测试页</title>
+<style>body{margin:0;background:#edf2f8;color:#233348;font:16px/1.6 system-ui}header{padding:28px 6%;background:#183655;color:white}main{max-width:1100px;margin:36px auto;padding:0 24px}#cards{display:flex;gap:20px;align-items:start}.card{flex:1;padding:24px;background:white;border:1px solid #cdd9e6;border-radius:16px;box-shadow:0 8px 20px #1735550a}button,input{font:inherit;padding:9px;border-radius:6px;border:1px solid #bdcbd9}button{background:#e2efff;cursor:pointer}input{width:85%}h1{margin:0}h2{font-size:20px}#results{margin-top:28px;padding:24px;background:white;border-radius:12px}footer{height:600px;padding:30px 6%}small{color:#5a718a}</style>
+<header><h1>让网页按你的习惯排列</h1><div>布局编辑器功能测试页</div></header>
+<main><p>安装扩展后点击扩展图标，或按 Alt+Shift+L。选中卡片，拖动蓝色手柄，退出编辑后验证下列功能。</p>
+<section id="cards">
+<article class="card" id="counter-card"><h2>事件绑定</h2><p>移动卡片后计数按钮应正常工作。</p><button id="counter">点击计数：0</button></article>
+<article class="card" id="form-card"><h2>表单状态</h2><form id="demo-form"><input name="message" placeholder="输入后再移动模块" required><p><button>提交表单</button></p></form></article>
+<article class="card" id="dynamic-card"><h2>动态模块</h2><p>保存布局后替换此节点，检查定位恢复。</p><button id="replace">替换本卡片 DOM</button></article>
+</section><section id="results"><strong>操作结果：</strong><output id="result">等待操作</output><p><button id="route">切换 hash 路由</button> <a href="#results">普通页内链接</a></p><small>测试撤销／重做、刷新恢复、窗口尺寸档位变化，并在开发者工具中检查错误。</small></section></main>
+<footer>滚动区域：验证选中框跟随模块，工具栏保持可见。</footer>
+<script>
+let count=0;document.querySelector('#counter').addEventListener('click',e=>e.target.textContent='点击计数：'+(++count));
+document.querySelector('#demo-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#result').textContent=new FormData(e.target).get('message')});
+document.addEventListener('click',e=>{if(e.target.id==='replace'){const old=document.querySelector('#dynamic-card');const fresh=document.createElement('article');fresh.id='dynamic-card';fresh.className='card';fresh.innerHTML='<h2>动态模块</h2><p>节点已替换，等待恢复布局。</p><button id="replace">替换本卡片 DOM</button>';old.replaceWith(fresh)}});
+document.querySelector('#route').onclick=()=>location.hash=location.hash==='#/one'?'#/two':'#/one';
+</script></html>
