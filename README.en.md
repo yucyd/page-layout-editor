@@ -75,4 +75,4 @@ Unit tests cover layout scopes, snapping, saved-data validation and element fing
 
 ## License
 
-[0BSD (BSD Zero Clause)](LICENSE): freely use, copy, modify and distribute, including commercially, without attribution or a requirement to retain the license text. Provided as is, without warranty. Development dependencies retain their own licenses.
+[MIT](LICENSE): freely use, modify and distribute, including commercially. Include the copyright and permission notices in all copies or substantial portions of the software. Provided as is, without warranty. Development dependencies retain their own licenses.
